@@ -1,0 +1,28 @@
+# Keeps Casks/superagent.rb on the newest stable release of pungme/superagent-desktop.
+# Runs every 6 hours and on demand. Needs no secret: it only reads a public release
+# and pushes to this repo with the built-in token. Betas (prerelease) are skipped.
+name: Bump cask
+on:
+  schedule: [{ cron: "17 */6 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the cask if there is a newer stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api repos/pungme/superagent-desktop/releases/latest --jq .tag_name)
+          new=${tag#v}
+          old=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/superagent.rb)
+          [ "$new" != "$old" ] || { echo "already at $old"; exit 0; }
+          curl -fsSL -o /tmp/SuperAgent.dmg "https://github.com/pungme/superagent-desktop/releases/download/$tag/SuperAgent.dmg"
+          sha=$(shasum -a 256 /tmp/SuperAgent.dmg | awk '{print $1}')
+          sed -i '' -e "s/^  version \".*\"/  version \"$new\"/" -e "s/^  sha256 \".*\"/  sha256 \"$sha\"/" Casks/superagent.rb
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git commit -am "superagent $new" && git push

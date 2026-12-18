@@ -1,0 +1,24 @@
+# Installs the cask on a real Apple Silicon runner and audits it, on every push and on demand.
+name: Test cask
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this repo
+        run: |
+          brew tap pungme/tap "$GITHUB_WORKSPACE"
+      - name: Audit
+        run: brew audit --cask --online pungme/tap/superagent
+      - name: Style
+        run: brew style --cask pungme/tap/superagent
+      - name: Install
+        run: |
+          brew install --cask pungme/tap/superagent
+          test -d /Applications/SuperAgent.app
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/SuperAgent.app/Contents/Info.plist
+      - name: Uninstall
+        run: brew uninstall --cask superagent && test ! -d /Applications/SuperAgent.app
