@@ -5,7 +5,7 @@ cask "superagent" do
   url "https://github.com/pungme/superagent-desktop/releases/download/v#{version}/SuperAgent.dmg",
       verified: "github.com/pungme/superagent-desktop/"
   name "Superagent"
-  desc "Desktop app for Claude Code, Codex and Antigravity with a real browser and iOS Simulator"
+  desc "Desktop home for Claude Code, Codex and Antigravity coding agents"
   homepage "https://superagent.computer/"
 
   livecheck do
@@ -14,8 +14,8 @@ cask "superagent" do
   end
 
   auto_updates true
-  depends_on macos: ">= :monterey"
   depends_on arch: :arm64
+  depends_on macos: :monterey
 
   app "SuperAgent.app"
 
