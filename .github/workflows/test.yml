@@ -11,6 +11,12 @@ jobs:
       - name: Tap this repo
         run: |
           brew tap pungme/tap "$GITHUB_WORKSPACE"
+      - name: Install as a new user would (no trust step)
+        id: plain
+        continue-on-error: true
+        run: brew install --cask pungme/tap/superagent && brew uninstall --cask superagent
+      - name: Trust the tap
+        run: brew trust pungme/tap
       - name: Audit
         run: brew audit --cask --online pungme/tap/superagent
       - name: Style
