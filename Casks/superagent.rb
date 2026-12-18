@@ -1,6 +1,6 @@
 cask "superagent" do
-  version "2.1.31"
-  sha256 "dfa1a39988bac70adcb814f64d411b8ecdf2cbdb3b1078d69a554b08ed3cffa0"
+  version "2.1.33"
+  sha256 "1c37869158e89cb9f39d1ee058c49ff7d1e9105068989a6903f15cefd48ce6f0"
 
   url "https://github.com/pungme/superagent-desktop/releases/download/v#{version}/SuperAgent.dmg",
       verified: "github.com/pungme/superagent-desktop/"
